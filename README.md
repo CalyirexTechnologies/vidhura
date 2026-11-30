@@ -8,6 +8,13 @@ One app to run a whole business: billing, customers, marketing, ads on bills and
 >
 > By accessing, running, downloading, or using this project or its source code, you acknowledge and agree to these terms, to the extent permitted by applicable law. Any unauthorized use or breach may result in legal action, claims for financial damages, and other remedies available under applicable law. All intellectual property rights remain expressly reserved by the project owner.
 
+## Scaler x Wispr Flow Hackathon, Round 2
+Vidhura is our Round 2 build, an extension of our Round 1 idea, a voice-first AI business manager for small shops in India. The team is Shrikrishna Shiva Prasad and Swasthika Devadiga, Calyirex Technologies Private Limited.
+
+The app code was written by the team on 21 and 22 November 2026. For Round 2 we added the one-command Docker setup (`docker-compose.yml`, the backend and web Dockerfiles, `backend/docker-entrypoint.sh` and `.env.example`), so the app starts with `docker compose up --build` and no keys.
+
+Start it, open http://localhost:5173 and sign in with 90000 10001. The sign-in code fills itself in, so press **Verify and continue**. Without an OpenAI key, Focus voice and Ask Vidhura say AI is unavailable. Billing, udhaar, stock, expenses and reports work in full.
+
 ## For the judges
 - [AGENTS.md](AGENTS.md): set up, run and use Vidhura (start here)
 - [FEATURES.md](FEATURES.md): every feature, by area

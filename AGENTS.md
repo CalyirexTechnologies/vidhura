@@ -2,7 +2,7 @@
 
 **Vidhura is the AI business manager for small businesses.** One app runs billing, customers, marketing, ads on bills and the customer screen (the shop’s own offers and paying third-party brands), expenses and budgets, staff, stock and money for a café, restaurant, salon, gym or shop, with an AI manager that works from the business's own numbers. It speaks English, Hindi, Kannada and Telugu, and you can run it by voice.
 
-No deployed URL: it runs locally from this repository. Everything below runs on one machine. A solo build.
+No deployed URL: it runs locally from this repository. Everything below runs on one machine.
 
 **Fastest way to see what's special:** set it up (sections 1 to 3), then follow the **10-minute tour** in section 5.
 
