@@ -1,0 +1,69 @@
+# One command to run Vidhura with demo data:   docker compose up --build
+# Then open http://localhost:5173 and sign in with 90000 10001 (the code is shown on screen).
+# No secret keys are needed. AI features stay off unless you add OPENAI_API_KEY to the backend's environment.
+name: vidhura
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      # Superuser for container administration only. The app connects as eq_app (no superuser, no BYPASSRLS).
+      POSTGRES_PASSWORD: dev-superuser-only
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/db-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d eq"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+
+  backend:
+    build: ./backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DJANGO_DEBUG: "true"
+      DJANGO_SECRET_KEY: "dev-only-not-secret-docker-demo-key"   # placeholder for local demo use only
+      DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1,backend"
+      DB_NAME: eq
+      DB_USER: eq_app
+      DB_PASSWORD: eq_app_dev
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_PLATFORM_USER: eq_platform
+      DB_PLATFORM_PASSWORD: eq_platform_dev
+      OTP_DEV_ECHO: "true"
+      MESSAGING_MODE: dev
+      WEB_URL: "http://localhost:5173"
+      LOGIN_ALLOW_ONLY: ""
+      OPENAI_API_KEY: ""
+      GOOGLE_PLACES_API_KEY: ""
+      CASHFREE_APP_ID: ""
+      CASHFREE_SECRET_KEY: ""
+      SMTP_USER: ""
+      SMTP_PASSWORD: ""
+      WHATSAPP_BRIDGE_URL: ""
+      FRIGATE_URL: ""
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health/', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 900s   # the first start seeds about 60 days of demo data
+
+  web:
+    build: ./web
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      VIDHURA_API: "http://backend:8000"
+    ports:
+      - "5173:5173"
+
+volumes:
+  pgdata: {}

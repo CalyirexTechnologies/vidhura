@@ -1,0 +1,29 @@
+# Local development services only. The Django API and the SvelteKit app run on the host.
+#   docker compose -f infra/docker-compose.dev.yml up -d
+name: equal-ai-dev
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      # Superuser for container administration only. The app NEVER connects as this user:
+      # superusers bypass row-level security. The app uses the eq_app role from db-init/.
+      POSTGRES_PASSWORD: dev-superuser-only
+    ports:
+      - "5440:5432"   # 5432/5433 are taken by native Postgres installs on this machine
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+volumes:
+  pgdata: {}

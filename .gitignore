@@ -1,0 +1,44 @@
+# Local reference material: never committed
+reference/
+
+# Secrets and local env
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node / SvelteKit
+node_modules/
+web/.svelte-kit/
+web/build/
+web/.vite/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+
+# Browser test artefacts
+.playwright-mcp/
+
+# Uploaded files (item photos) in development
+backend/media/
+
+# Local runtime files and scratch output: never committed
+*.log
+*.pid
+*.zip
+/voice-samples/
+/*.mp3
+/*.png
+backend/image.png
+docs/

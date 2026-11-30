@@ -1,0 +1,13 @@
+{
+  "name": "vidhura-whatsapp-bridge",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Sends Vidhura's WhatsApp messages from the business's own number (WhatsApp Web through WPPConnect).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@wppconnect-team/wppconnect": "^2.4.6"
+  }
+}

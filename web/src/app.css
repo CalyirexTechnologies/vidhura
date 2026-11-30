@@ -1,0 +1,285 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens (spec §17), refined for a calm, premium look.
+ * - Warm off-white canvas (wash), white cards (paper) with hairline rules and soft layered shadows.
+ * - Calm warm neutrals; red is the brand and the AI's voice (logo, Ask Vidhura, AI cards); primary buttons are ink.
+ * - Danger is a crimson that is visibly different from brand red, always shown with an icon and words.
+ * Every text colour here passes WCAG AA (4.5:1) on paper, wash and surface, except nav-heading and accent,
+ * which are only used for short bold labels and buttons on white.
+ */
+@theme {
+	--color-paper: #ffffff;
+	--color-wash: #f7f5f1; /* app background: warm off-white */
+	--color-surface: #efebe5; /* hover fills, segmented controls, chips */
+	--color-rule: #e6e1d9; /* hairlines: card borders, dividers */
+	--color-rule-2: #cac3b8; /* stronger lines: inputs, outlined buttons and chips */
+	--color-ink: #1c1a17;
+	--color-ink-2: #45403a;
+	--color-slate: #67615a;
+	--color-nav-heading: #c25a1f; /* sidebar section headings (orange) */
+	--color-accent: #e32e12;
+	--color-accent-600: #c9280f; /* pressed / hover on red; white text stays above 5:1 */
+	--color-accent-txt: #ae1800;
+	--color-accent-100: #fff2ef;
+	--color-accent-200: #ffe0d9;
+	--color-accent-400: #ff9783;
+	--color-accent-500: #ff563c;
+	--color-band: #2b2824;
+	--color-on-dark: #ffffff;
+	--color-on-dark-2: #ece8e3;
+	--color-on-dark-mute: #bdb6ad;
+	--color-dark-edge: #46413b;
+
+	/* Status colours the website does not need but a business app does (contrast-checked). */
+	/* All warm, to fit the orange brand: good news is burnt orange, caution is gold, neutral info is warm brown. */
+	--color-success: #a94a17;
+	--color-success-100: #fdeee4;
+	--color-warning: #876200;
+	--color-warning-100: #fbf3d4;
+	--color-info: #74533f;
+	--color-info-100: #f4ece5;
+	--color-danger: #9b1c3a;
+	--color-danger-100: #fbe8ed;
+
+	/*
+	 * Inter for Latin UI text (tabular figures for money), Instrument Serif for page titles.
+	 * Noto Sans covers each Indian script; Archivo (bundled) is the offline fallback for Latin.
+	 */
+	--font-sans: 'Inter', 'Archivo Variable', 'Noto Sans Devanagari Variable', 'Noto Sans Kannada Variable',
+		'Noto Sans Telugu Variable', system-ui, sans-serif;
+	--font-display: 'Instrument Serif', 'Noto Sans Devanagari Variable', 'Noto Sans Kannada Variable',
+		'Noto Sans Telugu Variable', Georgia, serif;
+
+	/* A slightly lighter weight ladder: same hierarchy, calmer page. */
+	--font-weight-semibold: 560;
+	--font-weight-bold: 640;
+	--font-weight-extrabold: 720;
+
+	/* Radii: 10px controls, 12px inner panels, 16px cards, 24px hero surfaces. */
+	--radius-lg: 0.625rem;
+	--radius-xl: 0.75rem;
+	--radius-2xl: 1rem;
+	--radius-3xl: 1.5rem;
+
+	/* Soft, warm, layered shadows. */
+	--shadow-2xs: 0 1px rgb(28 25 23 / 0.04);
+	--shadow-xs: 0 1px 2px 0 rgb(28 25 23 / 0.05);
+	--shadow-sm: 0 1px 2px 0 rgb(28 25 23 / 0.06), 0 1px 3px 0 rgb(28 25 23 / 0.04);
+	--shadow-md: 0 1px 2px 0 rgb(28 25 23 / 0.05), 0 4px 12px -2px rgb(28 25 23 / 0.08);
+	--shadow-lg: 0 2px 4px -1px rgb(28 25 23 / 0.05), 0 12px 28px -6px rgb(28 25 23 / 0.14);
+	--shadow-xl: 0 4px 8px -2px rgb(28 25 23 / 0.06), 0 20px 40px -12px rgb(28 25 23 / 0.18);
+	--shadow-2xl: 0 8px 16px -4px rgb(28 25 23 / 0.08), 0 32px 64px -16px rgb(28 25 23 / 0.28);
+	--shadow-card: 0 1px 2px 0 rgb(28 25 23 / 0.04), 0 2px 6px -2px rgb(28 25 23 / 0.05), 0 10px 24px -14px rgb(28 25 23 / 0.1);
+
+	--default-transition-duration: 170ms;
+	--default-transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer base {
+	html {
+		background: var(--color-wash);
+		color: var(--color-ink);
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+		text-rendering: optimizeLegibility;
+		scrollbar-color: var(--color-rule-2) transparent;
+	}
+	body {
+		background: var(--color-wash);
+		font-family: var(--font-sans);
+		/* Tabular figures everywhere: money lines up in lists, tables and totals. */
+		font-variant-numeric: tabular-nums;
+		font-optical-sizing: auto;
+		min-height: 100dvh;
+	}
+	/* Slim scrollbars on Windows (sidebars, chip rows, sheets); colour comes from html and is inherited. */
+	* {
+		scrollbar-width: thin;
+	}
+	::selection {
+		background: var(--color-accent-200);
+		color: var(--color-ink);
+	}
+	/*
+	 * Page titles: an elegant display serif. The face has one weight, so it is never faux-bolded, and it is
+	 * condensed, so font-size-adjust draws it about 12% larger than its size class (pages keep text-3xl/4xl).
+	 */
+	h1 {
+		font-family: var(--font-display);
+		font-weight: 400;
+		font-synthesis: none;
+		font-size-adjust: 0.57;
+		letter-spacing: -0.005em;
+		line-height: 1.16;
+		text-wrap: balance;
+	}
+	h2,
+	h3 {
+		letter-spacing: -0.014em;
+		line-height: 1.22;
+		text-wrap: balance;
+	}
+	/* Indian scripts need more line height than Latin, must not be squeezed, and use Noto Sans for titles. */
+	:lang(hi) h1,
+	:lang(kn) h1,
+	:lang(te) h1 {
+		font-family: var(--font-sans);
+		font-weight: var(--font-weight-bold);
+		font-size-adjust: none;
+	}
+	:lang(hi) h1,
+	:lang(hi) h2,
+	:lang(kn) h1,
+	:lang(kn) h2,
+	:lang(te) h1,
+	:lang(te) h2 {
+		letter-spacing: 0;
+		line-height: 1.35;
+	}
+	/* Focus: a clear ink ring that never replaces an element's own border or shadow. */
+	:focus-visible {
+		outline: 2px solid var(--color-ink);
+		outline-offset: 2px;
+	}
+	.tabular {
+		font-variant-numeric: tabular-nums;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		*,
+		::before,
+		::after {
+			animation-duration: 0.01ms !important;
+			animation-iteration-count: 1 !important;
+			transition-duration: 0.01ms !important;
+			scroll-behavior: auto !important;
+		}
+	}
+}
+
+@layer components {
+	.eyebrow {
+		font-size: 0.6875rem;
+		font-weight: 650;
+		letter-spacing: 0.12em;
+		line-height: 1.3;
+		text-transform: uppercase;
+		color: var(--color-slate);
+	}
+	:lang(hi) .eyebrow,
+	:lang(kn) .eyebrow,
+	:lang(te) .eyebrow {
+		font-size: 0.75rem;
+		letter-spacing: 0.02em;
+	}
+
+	/* A white card: hairline border and a soft layered shadow. */
+	.card {
+		border-radius: var(--radius-2xl);
+		background: var(--color-paper);
+		box-shadow:
+			0 0 0 1px var(--color-rule),
+			var(--shadow-card);
+	}
+	/*
+	 * Pages build cards from utilities (rounded-2xl bg-paper ring-1 ring-rule). Those cards get the same soft shadow
+	 * under their hairline ring; an explicit shadow-* utility on the element still wins.
+	 */
+	:where(.rounded-2xl, .rounded-xl).ring-1:where(.bg-paper, .bg-white) {
+		--tw-shadow: var(--shadow-card);
+	}
+
+	.input {
+		width: 100%;
+		border-radius: var(--radius-lg);
+		background-color: var(--color-paper);
+		padding: 0.625rem 0.85rem;
+		font-size: 0.95rem;
+		line-height: 1.4;
+		color: var(--color-ink);
+		box-shadow:
+			inset 0 0 0 1px var(--color-rule-2),
+			0 1px 2px 0 rgb(28 25 23 / 0.04);
+		transition:
+			box-shadow 160ms cubic-bezier(0.2, 0, 0, 1),
+			background-color 160ms cubic-bezier(0.2, 0, 0, 1);
+	}
+	.input::placeholder {
+		color: #7d756c;
+	}
+	.input:hover:not(:focus, :disabled, [aria-invalid='true']) {
+		box-shadow:
+			inset 0 0 0 1px #b3ab9f,
+			0 1px 2px 0 rgb(28 25 23 / 0.05);
+	}
+	.input:focus,
+	.input:focus-visible {
+		outline: none;
+		box-shadow:
+			inset 0 0 0 1.5px var(--color-ink-2),
+			0 0 0 4px rgb(28 25 23 / 0.07);
+	}
+	.input[aria-invalid='true'] {
+		box-shadow:
+			inset 0 0 0 1.5px var(--color-danger),
+			0 0 0 4px rgb(155 28 58 / 0.08);
+	}
+	.input:disabled {
+		cursor: not-allowed;
+		background-color: var(--color-wash);
+		color: var(--color-slate);
+	}
+	/* Menus opened with the popover attribute fade and drop in. */
+	.pop-menu {
+		opacity: 0;
+		translate: 0 -4px;
+		transition:
+			opacity 160ms cubic-bezier(0.2, 0, 0, 1),
+			translate 160ms cubic-bezier(0.2, 0, 0, 1),
+			display 160ms allow-discrete,
+			overlay 160ms allow-discrete;
+	}
+	.pop-menu:popover-open {
+		opacity: 1;
+		translate: 0 0;
+	}
+	@starting-style {
+		.pop-menu:popover-open {
+			opacity: 0;
+			translate: 0 -4px;
+		}
+	}
+
+	/* Selects get a quiet chevron instead of the platform arrow. */
+	select.input:not([multiple]):not([size]) {
+		appearance: none;
+		padding-right: 2.25rem;
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2367615a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
+		background-position: right 0.7rem center;
+		background-repeat: no-repeat;
+		background-size: 1.05rem;
+		cursor: pointer;
+	}
+}
+
+/* Printing a bill: only the receipt goes to the printer, sized for 80 mm thermal paper. */
+@media print {
+	@page {
+		size: 80mm auto;
+		margin: 0;
+	}
+	body * {
+		visibility: hidden;
+	}
+	.receipt-print,
+	.receipt-print * {
+		visibility: visible;
+	}
+	.receipt-print {
+		position: absolute;
+		inset: 0 auto auto 0;
+		width: 80mm;
+		max-width: none;
+		padding: 2mm 3mm;
+	}
+}
